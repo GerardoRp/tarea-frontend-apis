@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acerca del Código - Proyecto Universitario</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="fondo-liquido">
+        <div class="gota gota-1"></div>
+        <div class="gota gota-2"></div>
+        <div class="gota gota-3"></div>
+    </div>
+
+    <header>
+        <h1>Documentación: Diseño y CSS</h1>
+        <p>Análisis de las decisiones de UI/UX, Glassmorphism y animaciones fluidas.</p>
+    </header>
+
+    <nav class="menu-flotante">
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="acerca-de.html">Acerca de</a></li>
+            <li><a href="interactividad.html">Interactividad</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section class="seccion-informativa" style="animation-delay: 0.2s;">
+            <h2>Glassmorphism y Jerarquía</h2>
+            <p>Para evitar un diseño plano y tradicional y mejorar el puntaje de la rubrica, adopté una estética <strong>Glassmorphism</strong> (efecto cristal). Utilizando colores translúcidos superpuestos a un fondo animado:</p>
+            <pre>
+.seccion-informativa {
+    background-color: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+}</pre>
+            <p>La propiedad <code>backdrop-filter: blur()</code> es clave: difumina únicamente lo que se encuentra <em>detrás</em> del elemento, creando la ilusión óptica de un cristal sin afectar la nitidez del texto. Además, se estableció una fuerte jerarquía tipográfica combinando <strong>Poppins</strong> para los encabezados e <strong>Inter</strong> para el cuerpo del texto.</p>
+        </section>
+
+        <section class="seccion-informativa" style="animation-delay: 0.35s;">
+            <h2>Fondo Animado (Mesh Gradient)</h2>
+            <p>El fondo de la página no es una imagen ni un video, sino un sistema de fluidos construido 100% con CSS. Empleando formas geométricas sometidas a un desenfoque extremo:</p>
+            <pre>
+.gota {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    transition: background-color 2.5s cubic-bezier(0.16, 1, 0.3, 1);
+}</pre>
+            <p>Al aplicar <code>filter: blur(90px)</code>, los bordes de los círculos desaparecen. Cuando estos elementos se cruzan en la pantalla mediante la regla de animación <code>@keyframes</code>, sus colores se mezclan de forma orgánica, simulando el comportamiento visual del metal líquido.</p>
+        </section>
+
+        <section class="seccion-informativa" style="animation-delay: 0.5s;">
+            <h2>Navegación Táctica (Position Sticky)</h2>
+            <p>El menú de cápsula se pensó priorizando la experiencia de usuario en lecturas largas, asegurando que la navegación siempre esté disponible sin estorbar.</p>
+            <pre>
+nav.menu-flotante {
+    position: sticky;
+    top: 12px;
+    z-index: 100;
+}</pre>
+            <p>A diferencia de un elemento fijado desde el principio, la propiedad <code>position: sticky</code> permite que el menú respete el flujo normal del documento hasta que el usuario hace scroll y alcanza una distancia de 12px respecto al techo del navegador. En ese momento, se "ancla" y persigue suavemente la vista del usuario.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>Contacto: 318291383@pcpuma.acatlan.unam.mx | Teléfono: 56-21630353</p>
+        <p>&copy; 2026 - Tarea de Frontend</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

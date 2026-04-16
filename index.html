@@ -1,0 +1,68 @@
+<!DOCTYPE html> 
+<html lang="es">
+<head>
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto Universitario</title>
+    <!-- Fuentes de Google Fonts-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Enlace a las fuentes Inter, JetBrains Mono y Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Enlace a la hoja de estilos CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Fondo líquido con gotas animadas -->
+    <div class="fondo-liquido">
+        <div class="gota gota-1"></div>
+        <div class="gota gota-2"></div>
+        <div class="gota gota-3"></div>
+    </div>
+
+    <header>
+        <h1>Hola, Profe</h1>
+        <p>Bienvenido a mi tarea para la clase de Temas Selectos de Computación II.</p>
+    </header>
+    <!-- Menú de navegación flotante -->
+    <nav class="menu-flotante">
+        <ul>
+            <li><a href="index.html">Inicio</a></li> <!-- Enlace a la página principal -->
+            <li><a href="acerca-de.html">Acerca de</a></li><!-- Enlace a la página de documentación sobre diseño y CSS -->
+            <li><a href="interactividad.html">Interactividad</a></li><!-- Enlace a la página de documentación sobre JavaScript -->
+        </ul>
+    </nav>
+
+    <main>
+        <section class="seccion-informativa" style="animation-delay: 0.2s;"> <!-- Sección informativa con animación, 'style = animation-delay:' define el retraso antes de que comience una animación CSS. -->
+            <h2>Sobre este proyecto</h2>
+            <p>Esta página principal demuestra la estructura base. Use el menú de arriba para navegar por la documentación técnica del proyecto, donde explico a detalle cómo se construyó el HTML, CSS y JavaScript.</p>
+        </section>
+
+        <section class="caja-interactiva" style="animation-delay: 0.35s;"> <!-- Sección interactiva con animación -->
+            <h2>Prueba las funciones de JavaScript</h2>
+            <p>Haga clic en los botones de abajo para ver la interactividad en acción:</p>
+            <button id="btn-saludo">Mostrar Saludo</button><!-- Botón para mostrar un saludo en un modal -->
+            <button id="btn-color">Cambiar Fondo</button><!-- Botón para cambiar el color del fondo líquido -->
+        </section>
+    </main>
+
+    <footer>
+        <p>Contacto: 318291383@pcpuma.acatlan.unam.mx | Teléfono: 56-21630353</p>
+        <p>&copy; 2026 - Tarea de Frontend</p>
+    </footer>
+
+    <div id="modal-container" class="modal-overlay hidden"><!-- Contenedor del modal, inicialmente oculto con la clase 'hidden' -->
+        <div class="modal-card">
+            <div class="mesh-bg-overlay"></div> <!-- Capa de fondo con efecto de malla para el modal -->
+            <div class="modal-content"> <!-- Contenido del modal -->
+                <h2>¡Hola!</h2>
+                <p>Gracias por revisar mi Tarea de Apis. Espero que le guste.</p>
+                <button id="btn-cerrar-modal">Entendido</button> <!-- Botón para cerrar el modal -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script> <!-- Enlace al archivo JavaScript que contiene la lógica de interactividad -->
+</body>
+</html>

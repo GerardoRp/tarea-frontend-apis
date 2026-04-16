@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactividad - Proyecto Universitario</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="fondo-liquido">
+        <div class="gota gota-1"></div>
+        <div class="gota gota-2"></div>
+        <div class="gota gota-3"></div>
+    </div>
+
+    <header>
+        <h1>Documentación: JavaScript</h1>
+        <p>Desglose de la lógica DOM, variables dinámicas y físicas vectoriales.</p>
+    </header>
+
+    <nav class="menu-flotante">
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="acerca-de.html">Acerca de</a></li>
+            <li><a href="interactividad.html">Interactividad</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section class="seccion-informativa" style="animation-delay: 0.2s;">
+            <h2>Control del Modal (Overlay UI)</h2>
+            <p>Se reemplazó la alerta nativa del navegador por una tarjeta Modal personalizada. JavaScript controla la visibilidad manipulando las clases de CSS e interceptando múltiples tipos de eventos (clics y teclado):</p>
+            <pre>
+// Cerrar modal con la tecla 'Escape'
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+        modal.classList.add('hidden');
+    }
+});</pre>
+            <p>El uso de <code>classList.add('hidden')</code> permite que el CSS aplique transiciones de opacidad suaves. Además, en el CSS, la clase oculta utiliza <code>pointer-events: none</code>, lo que garantiza que la capa invisible del modal no bloquee los clics en la interfaz principal.</p>
+        </section>
+
+        <section class="seccion-informativa" style="animation-delay: 0.35s;">
+            <h2>Inyección de Variables CSS</h2>
+            <p>Para modificar los colores del "metal líquido" de fondo, JS no altera directamente los estilos en línea de cada elemento, sino que actualiza las <strong>Custom Properties</strong> (Variables personalizadas) ubicadas en la raíz (<code>:root</code>) del CSS.</p>
+            <pre>
+btnColor.addEventListener('click', function() {
+    const tono1 = Math.floor(Math.random() * 360);
+    const color1 = `hsl(${tono1}, 80%, 82%)`;
+    
+    // Inyectamos la variable al CSS global
+    document.documentElement.style.setProperty('--color-liquido-1', color1);
+});</pre>
+            <p>Al fijar la Saturación (80%) y la Luminosidad (82%) en el formato <strong>HSL</strong>, (matiz, saturación y luminosidad) garantizamos que el cálculo aleatorio solo afecte el matiz del color (Hue). Esto asegura matemáticamente que los nuevos colores generados siempre pertenezcan a una paleta pastel brillante y armónica.</p>
+        </section>
+
+        <section class="seccion-informativa" style="animation-delay: 0.5s;">
+            <h2>Física Espacial (Efecto Magnético)</h2>
+            <p>Los botones del sitio cuentan con una microinteracción avanzada que los hace "perseguir" al cursor. Esto se logra calculando la geometría del elemento en vivo:</p>
+            <pre>
+boton.addEventListener('mousemove', function(e) {
+    const rect = this.getBoundingClientRect();
+    const xCentro = rect.width / 2;
+    const yCentro = rect.height / 2;
+    
+    const xDistancia = (e.clientX - rect.left) - xCentro;
+    
+    // Transformación con factor de fricción
+    this.style.transform = `translate(${xDistancia * 0.3}px, ...`;
+});</pre>
+            <p>La función <code>getBoundingClientRect()</code> nos devuelve las coordenadas precisas del botón respecto a la pantalla. Restando el centro del botón y la posición actual del ratón, obtenemos un vector direccional. Al multiplicar este vector por <code>0.3</code>, reducimos la fuerza del seguimiento, logrando un movimiento contenido, sutil y altamente profesional.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>Contacto: 318291383@pcpuma.acatlan.unam.mx | Teléfono: 56-21630353</p>
+        <p>&copy; 2026 - Tarea de Frontend</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

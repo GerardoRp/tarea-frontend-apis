@@ -1,0 +1,215 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+/*Con el :root definimos variables CSS globales*/
+:root {
+    /* Combinación Tipográfica Premium */
+    --font-body: 'Inter', sans-serif;
+    --font-heading: 'Poppins', sans-serif;
+    --font-code: 'JetBrains Mono', monospace;
+    
+    --clr-text-main: #111827;  /* Variable para el color principal del texto */
+    --clr-text-sub: #4b5563; /* Variable para el color secundario del texto */
+    
+    /* Colores Iniciales del Líquido Pastel */
+    --color-liquido-1: hsl(210, 80%, 85%); 
+    --color-liquido-2: hsl(280, 80%, 85%); 
+    --color-liquido-3: hsl(150, 80%, 85%); 
+    /* Curvas de Animación Personalizadas */
+    /*Decidi nombrar las variables de animación como "spring" y "smooth" para reflejar su comportamiento: "spring" para animaciones con rebote y "smooth" para transiciones suaves y fluidas. */
+    --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --smooth: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* {
+    margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; /* Mejora la legibilidad de las fuentes en navegadores WebKit (no se que navegador usará para probar mi tarea asi que mejor dar soporte al renderizado webkit, 
+    con antianlised logramos bordes más suaves y menos dentados, con border-box el tamaño total del elemento incluya contenido, padding y borde. */
+}
+/*Estilos base para el cuerpo del documento, con un fondo claro y una tipografía legible. Se utiliza flexbox para estructurar el contenido verticalmente y asegurar que el footer se mantenga al final de la página. */
+body {
+    background-color: #f3f4f6; 
+    color: var(--clr-text-main);
+    font-family: var(--font-body);
+    /* Aumentamos interlineado para reducir la densidad */
+    line-height: 1.7;
+    display: flex; flex-direction: column; min-height: 100vh; /*convierte el contenedor en flex, acomoda sus elementos en columna y le da una altura mínima igual a toda la ventana para que el footer se mantenga al final incluso con poco contenido. */
+}
+
+/*Fondo de Líquido Animado*/
+.fondo-liquido {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -2;  /*Fija el elemento al fondo de la ventana, ocupando todo el ancho y alto visibles, y lo coloca detrás de otros elementos, con z-index lo colocamos en una capa más atrás que otros con mayor z-index*/
+    overflow: hidden; background-color: #f8fafc; /*Color de fondo claro para que las gotas se destaquen mejor, overflow: hidden oculta el contenido que sobresale, background-color defino un color de fondo claro.*/
+}
+.gota {
+    position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.85; /* La transición de color es más lenta para un efecto más suave, y will-change optimiza el rendimiento de las animaciones. */
+    transition: background-color 2.5s var(--smooth); will-change: transform;/* La propiedad will-change indica al navegador que se espera que la propiedad 'transform' cambie, lo que permite optimizar el rendimiento de las animaciones relacionadas con esa propiedad. */
+    /*posicionamos el elemento libremente, lo hacemos circular, aplico desenfoque y reduje su opacidad con filter, suavizamos cambios de color y optimizando su transformación.*/
+}
+/*Cada gota tiene un tamaño, color y posición inicial diferente, con animaciones que las hacen flotar suavemente por la pantalla. La animación 'flotarLiquido' mueve las gotas en una dirección y las escala ligeramente para simular el movimiento de un líquido.
+ La animación 'flotarCentro' hace que la gota central se mueva de manera más dinámica, con rotación incluida para un efecto más interesante. */
+.gota-1 { width: 65vw; height: 65vw; background-color: var(--color-liquido-1); top: -15%; left: -15%; animation: flotarLiquido 18s ease-in-out infinite alternate; } 
+.gota-2 { width: 75vw; height: 75vw; background-color: var(--color-liquido-2); bottom: -20%; right: -10%; animation: flotarLiquido 22s ease-in-out infinite alternate-reverse; }
+.gota-3 { width: 50vw; height: 50vw; background-color: var(--color-liquido-3); top: 20%; left: 30%; animation: flotarCentro 25s ease-in-out infinite alternate; }
+
+@keyframes flotarLiquido { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(10%, 15%) scale(1.1); } }
+@keyframes flotarCentro { 0% { transform: translate(0, 0) scale(1) rotate(0deg); } 100% { transform: translate(-10%, -10%) scale(1.2) rotate(15deg); } }
+
+/* Header */
+header {
+    background-color: rgba(255, 255, 255, 0.65); backdrop-filter: blur(16px); /* backdrop-filter: blur(16px) aplica un desenfoque al fondo detrás del header, creando un efecto que mejora la legibilidad del texto mientras mantiene la estética del fondo líquido. */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.8); width: 100%;
+    /* Más padding vertical para que el bloque superior se vea mejor*/
+    padding: 4rem 1.5rem 3.5rem 1.5rem; 
+    text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+    margin-bottom: 20px; 
+    animation: entradaSuave 0.8s var(--smooth) forwards; /* La animación 'entradaSuave' hace que el header aparezca con un efecto de desvanecimiento y movimiento suave desde abajo hacia su posición final. */
+}
+
+header h1 { 
+    font-family: var(--font-heading);
+    font-size: 3.25rem; 
+    font-weight: 700; 
+    letter-spacing: -0.04em; 
+    margin-bottom: 1rem; 
+    line-height: 1.1;
+}
+
+header p { 
+    font-size: 1.25rem; 
+    color: var(--clr-text-sub); 
+    margin: 0 auto; 
+    max-width: 650px;
+}
+
+/* Menú Flotante donde estan los uls del html*/
+nav.menu-flotante {
+    position: sticky;
+    top: 16px;
+    z-index: 100;
+    display: flex; justify-content: center; align-items: center;
+    width: fit-content;
+    margin: 0 auto 30px auto; 
+    padding: 8px 16px; 
+    
+    background-color: rgba(255, 255, 255, 0.45); 
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 9999px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.05); 
+    
+    animation: entradaSuave 0.8s var(--smooth) backwards;
+    animation-delay: 0.1s;
+}
+
+nav.menu-flotante ul {
+    list-style: none; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; 
+}
+
+nav.menu-flotante a {
+    background-color: #4b5563; 
+    color: #ffffff; text-decoration: none; font-weight: 500; 
+    font-size: 0.95rem; /* Fuente balanceada */
+    padding: 10px 20px;
+    border-radius: 9999px; display: inline-flex; align-items: center;
+    transition: background-color 0.3s ease, transform 0.4s var(--spring), box-shadow 0.3s ease;
+}
+nav.menu-flotante a:hover { background-color: #6b7280; transform: translateY(-2px); box-shadow: 0 6px 12px rgba(0,0,0,0.1); }
+
+/* =========================================
+   Estructura Principal y Tarjetas Rediseñadas
+========================================= */
+main { flex-grow: 1; width: 90%; max-width: 800px; margin: 0 auto 30px auto; }
+
+.seccion-informativa, .caja-interactiva {
+    background-color: rgba(255, 255, 255, 0.65); backdrop-filter: blur(16px);
+    /* Borde tenue y sombra más suave y elegante */
+    border: 1px solid rgba(255, 255, 255, 0.4); 
+    padding: 48px; /* MÁS PADDING INTERNO: Las tarjetas "respiran" mejor */
+    border-radius: 24px; 
+    margin-bottom: 32px; /* Mayor separación vertical uniforme */
+    box-shadow: 0 4px 24px rgba(0,0,0,0.02);
+    
+    animation: entradaSuave 0.8s var(--smooth) backwards; 
+    transition: transform 0.5s var(--spring), box-shadow 0.5s var(--smooth);
+}
+
+.seccion-informativa:hover, .caja-interactiva:hover { 
+    transform: translateY(-3px) scale(1.005); 
+    box-shadow: 0 12px 30px rgba(0,0,0,0.04); 
+}
+
+/* Jerarquía tipográfica de subtítulos */
+.seccion-informativa h2, .caja-interactiva h2 { 
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    color: var(--clr-text-main); 
+    margin-bottom: 20px; 
+    font-weight: 600; 
+    letter-spacing: -0.02em;
+}
+
+/* Espaciado para párrafos y listas dentro de tarjetas */
+.seccion-informativa p, .caja-interactiva p {
+    margin-bottom: 20px;
+}
+
+.seccion-informativa ul {
+    margin-bottom: 24px;
+    padding-left: 20px;
+}
+
+.seccion-informativa li {
+    margin-bottom: 8px;
+}
+
+.caja-interactiva { text-align: center; }
+
+/* =========================================
+   Botones Profesionales
+========================================= */
+button {
+    background-color: #4b5563; color: #ffffff; border: none; padding: 12px 32px; margin: 12px 8px; font-size: 1rem; font-weight: 500;
+    border-radius: 9999px; cursor: pointer; font-family: inherit; transition: background-color 0.3s ease, transform 0.4s var(--spring), box-shadow 0.4s var(--smooth);
+    will-change: transform;
+}
+button:hover { background-color: #6b7280; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15); transform: translateY(-3px) scale(1.03); }
+button:active { transition: transform 0.1s ease-out, box-shadow 0.1s ease-out; transform: scale(0.95) translateY(0); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); }
+
+/* =========================================
+   Modal Personalizado
+========================================= */
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background-color: rgba(0, 0, 0, 0.4); backdrop-filter: blur(8px); display: flex; justify-content: center; align-items: center; z-index: 9999; transition: opacity 0.4s var(--smooth), visibility 0.4s var(--smooth); }
+.modal-overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+.modal-card { background-color: #ffffff; width: 90%; max-width: 400px; border-radius: 24px; box-shadow: 0 25px 50px rgba(0,0,0,0.2); position: relative; overflow: hidden; animation: brotarModal 0.6s var(--spring) forwards; }
+.modal-content { position: relative; z-index: 2; padding: 48px 32px; text-align: center; }
+.modal-content h2 { font-family: var(--font-heading); font-size: 2rem; font-weight: 700; margin-bottom: 12px; }
+.modal-content p { margin-bottom: 25px; color: var(--clr-text-sub); }
+
+@keyframes entradaSuave { from { opacity: 0; transform: translateY(20px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes brotarModal { from { opacity: 0; transform: scale(0.9) translateY(20px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+
+/* =========================================
+   Refinamiento de Bloques de Código
+========================================= */
+pre { 
+    background-color: #1e293b; 
+    color: #f8fafc; 
+    padding: 24px; /* Padding mejor proporcionado */
+    border-radius: 16px; /* Esquinas más redondeadas */
+    overflow-x: auto; 
+    margin: 32px 0; /* Más aire antes y después del código */
+    font-size: 0.85rem; /* Tamaño de letra ligeramente menor */
+    font-family: var(--font-code); /* Fuente JetBrains Mono */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.06); /* Sombra sutil interna */
+}
+
+code { 
+    font-family: var(--font-code); 
+    background-color: rgba(0,0,0,0.04); 
+    color: #111827; 
+    padding: 2px 6px; 
+    border-radius: 6px; 
+    font-size: 0.9em;
+}
+
+pre code { background-color: transparent; color: inherit; padding: 0; font-size: 1em; }
+
+footer { background-color: transparent; color: var(--clr-text-sub); text-align: center; padding: 30px 0; font-size: 0.9rem; margin-top: auto; border-top: 1px solid rgba(0, 0, 0, 0.05); }
